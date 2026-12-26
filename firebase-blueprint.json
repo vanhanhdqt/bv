@@ -1,0 +1,192 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private profile for an authenticated AI security auditor or enterprise workspace owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Display name shown on audit reports."
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Verified account email (PII isolated to owner read only)."
+        },
+        "organization": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Auditor organization or team name."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest profile update."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "organization",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AuditProject": {
+      "title": "AuditProject",
+      "description": "A cloud-saved AI security and Vietnam 2026 compliance audit project belonging to a single authenticated owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Immutable UID of the user who owns this audit project."
+        },
+        "projectName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Name of the AI system or product under audit."
+        },
+        "clientOrg": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Organization or department deploying the AI system."
+        },
+        "modelName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Model name and version under review."
+        },
+        "systemPurpose": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Concise summary of the AI system's intended purpose."
+        },
+        "auditorName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Lead auditor name displayed in the report sign-off section."
+        },
+        "versionTag": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Audit snapshot version label (e.g., v1.0)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "in_review", "completed"],
+          "description": "Audit lifecycle state. Completed audits are locked from further edits."
+        },
+        "riskTier": {
+          "type": "string",
+          "enum": ["low", "limited", "high", "prohibited"],
+          "description": "Risk classification derived from Vietnam AI Law 134/2025/QH15 criteria."
+        },
+        "riskAnswers": {
+          "type": "array",
+          "description": "Selected risk factor IDs (bounded list of strings, max 20)."
+        },
+        "owaspCheckedIds": {
+          "type": "array",
+          "description": "Completed OWASP LLM/Agentic control IDs (bounded list of strings, max 20)."
+        },
+        "vnCheckedIds": {
+          "type": "array",
+          "description": "Completed Vietnam AI Law & PDPL 2026 compliance control IDs (bounded list of strings, max 30)."
+        },
+        "dpiaStatus": {
+          "type": "string",
+          "enum": ["not_started", "in_progress", "ready"],
+          "description": "Data Processing Impact Assessment dossier readiness."
+        },
+        "tiaRequired": {
+          "type": "boolean",
+          "description": "Whether a Cross-Border Transfer Impact Assessment (TIA) is required."
+        },
+        "crossBorderTransfer": {
+          "type": "boolean",
+          "description": "Whether personal data leaves Vietnam during AI processing."
+        },
+        "sensitivePdp": {
+          "type": "boolean",
+          "description": "Whether the system processes sensitive personal data under PDPL 91/2025/QH15."
+        },
+        "policyName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Least-privilege agent policy identifier."
+        },
+        "policyFlags": {
+          "type": "object",
+          "description": "Native boolean map of least-privilege agent tool permissions."
+        },
+        "executiveNotes": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Executive findings, constraints, and remediation notes included in reports."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the audit project was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest audit project update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "projectName",
+        "clientOrg",
+        "modelName",
+        "systemPurpose",
+        "auditorName",
+        "versionTag",
+        "status",
+        "riskTier",
+        "riskAnswers",
+        "owaspCheckedIds",
+        "vnCheckedIds",
+        "dpiaStatus",
+        "tiaRequired",
+        "crossBorderTransfer",
+        "sensitivePdp",
+        "policyName",
+        "policyFlags",
+        "executiveNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated user profiles containing verified email PII."
+    },
+    "/auditProjects/{projectId}": {
+      "schema": { "$ref": "#/entities/AuditProject" },
+      "description": "Owner-isolated multi-project AI security and Vietnam 2026 compliance audit records."
+    }
+  }
+}

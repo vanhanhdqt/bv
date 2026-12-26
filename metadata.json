@@ -1,0 +1,6 @@
+{
+  "name": "Diễn đàn AI",
+  "description": "Hồ sơ phân tích, đối chiếu luận điểm và thí nghiệm trực quan về tranh luận bản chất trí tuệ nhân tạo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
